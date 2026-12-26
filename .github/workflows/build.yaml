@@ -8,8 +8,9 @@ on:
 
 jobs:
   build:
-    uses: kube-kaptain/buildon-github-actions/.github/workflows/kubernetes-bundle-vendor-helm-rendered.yaml@1.1.27
+    uses: kube-kaptain/buildon-github-actions/.github/workflows/kubernetes-bundle-vendor-helm-rendered.yaml@gh-checks-retry-start
     permissions:
       contents: write
       packages: write
       checks: write
+      id-token: write
