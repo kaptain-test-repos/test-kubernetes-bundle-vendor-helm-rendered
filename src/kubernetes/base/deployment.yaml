@@ -2,15 +2,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: kubernetes-bundle-vendor-helm-rendered
+  name: $ProjectName$
   namespace: "$Environment$"
   labels:
     app.kubernetes.io/instance: kubernetes-bundle-vendor-helm-rendered
     app.kubernetes.io/managed-by: Kaptain
-    app.kubernetes.io/name: kubernetes-bundle-vendor-helm-rendered
+    app.kubernetes.io/name: $ProjectName$
     app.kubernetes.io/version: "$Version$"
-    app: kubernetes-bundle-vendor-helm-rendered
+    app: $ProjectName$
+    app.kubernetes.io/part-of: $ProductName$
     kaptain.org/environment: $Environment$
+    kaptain.org/product: $ProductName$
     kaptain.org/project-name: $ProjectName$
     kaptain.org/version: "$Version$"
     kaptain.org/owner: kaptain-test-repos
@@ -27,19 +29,20 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/instance: kubernetes-bundle-vendor-helm-rendered
-      app.kubernetes.io/name: nginx
+      app.kubernetes.io/name: $ProjectName$
   template:
     metadata:
       labels:
         app.kubernetes.io/instance: kubernetes-bundle-vendor-helm-rendered
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: nginx
+        app.kubernetes.io/name: $ProjectName$
         app.kubernetes.io/version: 1.30.0
         helm.sh/chart: nginx-23.0.0
+        app: $ProjectName$
       annotations:
     spec:
       shareProcessNamespace: false
-      serviceAccountName: kubernetes-bundle-vendor-helm-rendered
+      serviceAccountName: $ProjectName$
       automountServiceAccountToken: false
       affinity:
         podAffinity:
@@ -49,7 +52,7 @@ spec:
                 labelSelector:
                   matchLabels:
                     app.kubernetes.io/instance: kubernetes-bundle-vendor-helm-rendered
-                    app.kubernetes.io/name: nginx
+                    app.kubernetes.io/name: $ProjectName$
                 topologyKey: kubernetes.io/hostname
               weight: 1
         nodeAffinity:
@@ -181,7 +184,7 @@ spec:
           emptyDir: {}
         - name: certificate
           secret:
-            secretName: kubernetes-bundle-vendor-helm-rendered-tls
+            secretName: $ProjectName$-tls
             items:
               - key: tls.crt
                 path: tls.crt
